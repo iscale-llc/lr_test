@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Expense Coverage — Speak to a Licensed Agent</title>
+<style>
+  :root { --brand: #0f766e; --brand-dark: #115e59; --ink: #111827; --muted: #6b7280; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #f8fafc; }
+  header { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .logo { font-weight: 800; font-size: 20px; color: var(--brand); }
+  .header-call { text-align: right; }
+  .header-call .label { font-size: 12px; color: var(--muted); }
+  .header-call a { font-size: 22px; font-weight: 800; color: var(--brand); text-decoration: none; }
+  .hero { max-width: 860px; margin: 0 auto; padding: 56px 24px 40px; text-align: center; }
+  .hero h1 { font-size: 40px; line-height: 1.15; margin-bottom: 14px; }
+  .hero p { font-size: 18px; color: var(--muted); max-width: 560px; margin: 0 auto 28px; }
+  .cta { display: inline-block; background: var(--brand); color: #fff; font-size: 24px; font-weight: 800; padding: 18px 36px; border-radius: 12px; text-decoration: none; box-shadow: 0 4px 14px rgba(15,118,110,.35); }
+  .cta:hover { background: var(--brand-dark); }
+  .cta .sub { display: block; font-size: 13px; font-weight: 500; opacity: .85; margin-top: 4px; }
+  .plain-number { margin-top: 18px; font-size: 15px; color: var(--muted); }
+  .cards { max-width: 860px; margin: 0 auto; padding: 0 24px 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 22px; }
+  .card h3 { font-size: 16px; margin-bottom: 6px; }
+  .card p { font-size: 14px; color: var(--muted); }
+  footer { border-top: 1px solid #e5e7eb; background: #fff; padding: 24px; text-align: center; font-size: 13px; color: var(--muted); }
+
+  /* ---- Debug panel (remove for production) ---- */
+  #dni-debug { position: fixed; bottom: 16px; right: 16px; width: 340px; max-height: 46vh; overflow-y: auto; background: #0b1220; color: #d1e7dd; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; border-radius: 10px; padding: 12px 14px; box-shadow: 0 8px 24px rgba(0,0,0,.45); z-index: 99999; }
+  #dni-debug h4 { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #7dd3fc; margin-bottom: 6px; }
+  #dni-debug .row { display: flex; justify-content: space-between; gap: 8px; }
+  #dni-debug .k { color: #94a3b8; }
+  #dni-debug .ok { color: #4ade80; font-weight: 700; }
+  #dni-debug .bad { color: #f87171; font-weight: 700; }
+  #dni-debug .warn { color: #facc15; font-weight: 700; }
+  #dni-debug .log { margin-top: 8px; border-top: 1px solid #1e293b; padding-top: 6px; color: #94a3b8; word-break: break-all; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SecureFinal&trade;</div>
+  <div class="header-call">
+    <div class="label">Licensed agents available now</div>
+    <a href="tel:+16193305765">(619) 330-5765</a>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Final Expense Coverage From $1/Day</h1>
+  <p>No medical exam required. Lock in a rate that never increases and give your family peace of mind. Call now for a free, no-obligation quote.</p>
+  <a class="cta" href="tel:+16193305765">
+    Call (619) 330-5765
+    <span class="sub">Tap to call &mdash; takes 2 minutes</span>
+  </a>
+  <div class="plain-number">Prefer to dial manually? Call us at 619-330-5765 today.</div>
+</section>
+
+<section class="cards">
+  <div class="card"><h3>Rates Never Increase</h3><p>Your premium is locked in for life the day your policy starts.</p></div>
+  <div class="card"><h3>No Medical Exam</h3><p>Answer a few health questions over the phone. Most callers qualify.</p></div>
+  <div class="card"><h3>Coverage in Minutes</h3><p>One call with a licensed agent is all it takes to get covered.</p></div>
+</section>
+
+<footer>
+  SecureFinal is a marketing test page. Questions? Call +1 (619) 330-5765.<br>
+  &copy; 2026 SecureFinal. All rights reserved.
+</footer>
+
+<!-- ================= DNI DEBUG PANEL (test only — delete this whole block for production) ================= -->
+<div id="dni-debug">
+  <h4>DNI Debug</h4>
+  <div class="row"><span class="k">snippet loaded</span><span id="dbg-loaded" class="warn">waiting…</span></div>
+  <div class="row"><span class="k">impression POST</span><span id="dbg-impression" class="warn">waiting…</span></div>
+  <div class="row"><span class="k">primary number</span><span>+16193305765</span></div>
+  <div class="row"><span class="k">active number</span><span id="dbg-number" class="warn">—</span></div>
+  <div class="row"><span class="k">number swapped</span><span id="dbg-swapped" class="warn">—</span></div>
+  <div class="row"><span class="k">page tel: links</span><span id="dbg-links" class="warn">—</span></div>
+  <div class="log" id="dbg-log"></div>
+</div>
+
+<script>
+/* Debug instrumentation — wraps fetch/sendBeacon BEFORE the snippet loads so we
+   can observe the impression POST. Delete along with the panel for production. */
+(function () {
+  var PRIMARY = '16193305765';
+  var log = function (msg) {
+    var el = document.getElementById('dbg-log');
+    el.innerHTML += '<div>' + new Date().toISOString().slice(11, 19) + ' ' + msg + '</div>';
+  };
+  var set = function (id, text, cls) {
+    var el = document.getElementById(id);
+    el.textContent = text;
+    el.className = cls || '';
+  };
+
+  var origFetch = window.fetch;
+  window.fetch = function (url, opts) {
+    var u = String(url);
+    var p = origFetch.apply(this, arguments);
+    if (u.indexOf('/api/public/dni/impressions') !== -1) {
+      set('dbg-impression', 'sent…', 'warn');
+      p.then(function (res) {
+        set('dbg-impression', res.ok ? 'OK ' + res.status : 'FAIL ' + res.status, res.ok ? 'ok' : 'bad');
+        log('impression POST → ' + res.status);
+        return res.clone().json().then(function (j) {
+          if (j && j.data) log('impressionId=' + (j.data.impressionId || '?') + ' poolMiss=' + (j.data.poolMiss === true));
+        }).catch(function () {});
+      }).catch(function (e) { set('dbg-impression', 'ERROR', 'bad'); log('impression error: ' + e.message); });
+    }
+    return p;
+  };
+  if (navigator.sendBeacon) {
+    var origBeacon = navigator.sendBeacon.bind(navigator);
+    navigator.sendBeacon = function (url, data) {
+      if (String(url).indexOf('/dni/') !== -1) log('sendBeacon → ' + url);
+      return origBeacon(url, data);
+    };
+  }
+
+  var checks = 0;
+  var timer = setInterval(function () {
+    checks++;
+    var api = window.LeadRouterCall;
+    if (api) {
+      set('dbg-loaded', 'yes', 'ok');
+      var num = api.getNumber ? api.getNumber() : null;
+      if (num) {
+        set('dbg-number', num, 'ok');
+        var digits = String(num).replace(/\D/g, '');
+        if (digits && digits !== PRIMARY && digits !== '1' + PRIMARY.slice(-10) && digits.slice(-10) !== PRIMARY.slice(-10)) {
+          set('dbg-swapped', 'YES → pool', 'ok');
+        } else {
+          set('dbg-swapped', 'no (primary shown)', checks > 10 ? 'bad' : 'warn');
+        }
+      }
+    } else if (checks > 10) {
+      set('dbg-loaded', 'NOT LOADED', 'bad');
+    }
+    var links = document.querySelectorAll('a[href^="tel:"]');
+    var hrefs = {};
+    links.forEach(function (a) { hrefs[a.getAttribute('href')] = true; });
+    set('dbg-links', Object.keys(hrefs).join(' '), 'ok');
+    if (checks >= 40) clearInterval(timer); // stop after ~20s
+  }, 500);
+
+  window.addEventListener('error', function (e) {
+    if (e.filename && e.filename.indexOf('/dni/') !== -1) {
+      set('dbg-loaded', 'SCRIPT ERROR', 'bad');
+      log('snippet error: ' + e.message);
+    }
+  }, true);
+})();
+</script>
+<!-- ================= END DNI DEBUG PANEL ================= -->
+
+<!-- theLeadRouter DNI snippet — campaign 3093 "Dev - FEX Call DNI Test" -->
+<script src="https://theleadrouter.com/dni/ce52c4d5-a439-40ed-b95a-346238fa7f62.js"></script>
+
+</body>
+</html>
